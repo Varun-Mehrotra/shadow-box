@@ -18,7 +18,11 @@ Codex follows the generated Markdown. Ordinary sparring needs no separate DSPy A
 
 ## Develop and test
 
-Edit the eight module definitions in `shadow_box.py`. Export to a fresh path to preview the instructions. Run the offline integration checks with a simulated model.
+Start with [pipeline.py](pipeline.py) to follow the calls in order. `ShadowBox.forward` identifies the decision and its assumptions, then calls `spar` or `plan`. Call `review_result` later with the original decision, test and observed outcome.
+
+Edit the eight typed signatures in [signatures.py](signatures.py) to change module instructions or fields. Keep the project files together. [shadow_box.py](shadow_box.py) handles commands, export and tuning. [skill_template.md](skill_template.md) tells Codex how to use the exported instructions.
+
+ Export to a fresh path to preview the instructions. Run the offline integration checks with a simulated model.
 
 ```sh
 uv run shadow_box.py export preview.md
